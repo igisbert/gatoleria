@@ -1,0 +1,34 @@
+---
+import GaleriaItem from "./Galeria_item.astro";
+
+const FOTOS = 52;
+const gato = [];
+
+for (let i = 1; i <= FOTOS; i++) {
+  const numero = String(i).padStart(2, "0");
+  gato.push(`gato${numero}.webp`);
+}
+
+function generar_alt(url: string) {
+  return url.split(".")[0];
+}
+
+let count = 1;
+---
+
+<div class="galeria">
+  {
+    gato.map((gato) => (
+      <GaleriaItem url={gato} text={count++} alt={generar_alt(gato)} />
+    ))
+  }
+</div>
+
+<style>
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+    gap: 2rem;
+    max-width: 100%;
+  }
+</style>

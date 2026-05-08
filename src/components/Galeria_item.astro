@@ -1,0 +1,109 @@
+---
+interface Props {
+  text: number;
+  url: string;
+  alt: string;
+}
+
+import IconCat from "./IconCat.astro";
+
+const { text, url, alt } = Astro.props;
+---
+
+<div class="card">
+  <div class="body">
+    <img class="img" src=`gatoleria/${url}` alt={alt} />
+  </div>
+  <footer>
+    <IconCat />
+  </footer>
+</div>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    background-color: var(--color-secundario);
+    padding: 1.5rem 1.5rem 1rem;
+    border-radius: 1rem;
+
+    view-timeline-name: --revealing-image;
+    view-timeline-axis: block;
+
+    animation: linear reveal_card both;
+    animation-timeline: --revealing-image;
+
+    animation-range: entry 15% cover 20%;
+
+    & .body {
+      display: flex;
+
+      & picture {
+        max-width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        overflow: hidden;
+      }
+
+      & .img {
+        max-width: 100%;
+        width: 100%;
+        aspect-ratio: 1;
+        overflow: hidden;
+        border-radius: 1rem;
+        view-timeline-name: --revealing-image;
+        view-timeline-axis: block;
+        object-view-box: inset(0%);
+        transition: all 0.7s;
+
+        animation: linear reveal_img both;
+        animation-timeline: --revealing-image;
+
+        animation-range: entry 40% cover 20%;
+
+        -webkit-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+
+        &:hover {
+          object-view-box: inset(5%);
+        }
+      }
+    }
+
+    & footer {
+      text-align: center;
+      color: var(--color-primario);
+
+      & p {
+        margin-bottom: -0.5rem;
+        margin-top: 1rem;
+        font-weight: bold;
+      }
+    }
+  }
+
+  @keyframes reveal_card {
+    from {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes reveal_img {
+    0% {
+      border-radius: 50%;
+    }
+    25% {
+      border-radius: 50%;
+    }
+    100% {
+      border-radius: 1rem;
+    }
+  }
+</style>

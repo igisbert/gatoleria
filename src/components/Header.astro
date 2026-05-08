@@ -1,0 +1,46 @@
+<header>
+  <h1 class="title">Ga<span class="semi">to</span>lería</h1>
+</header>
+
+<style>
+  header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 0;
+  }
+
+  .title {
+    font-family: "Franxurter", sans-serif;
+    margin: 0;
+    text-align: center;
+    font-size: clamp(3rem, 10vw, var(--title-size));
+    font-weight: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    -webkit-text-stroke: 0.5rem var(--color-secundario);
+    color: transparent;
+    letter-spacing: 0.5rem;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+  @media (width < 750px) {
+    .title {
+      -webkit-text-stroke: 4px var(--color-secundario);
+    }
+  }
+  .semi {
+    color: var(--color-secundario);
+    font-size: clamp(
+      calc(4rem - 2.5rem),
+      calc(8vw - 2.5rem),
+      calc(var(--title-size) - 4rem)
+    );
+    padding-right: 3px;
+    font-weight: 100;
+    -webkit-text-stroke: 0;
+  }
+</style>

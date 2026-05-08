@@ -1,0 +1,40 @@
+:root {
+  --title-size: 7rem;
+  --color-primario: #1a021f;
+  --color-secundario: #ff93ec96;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-primario);
+}
+
+@font-face {
+  font-family: "Franxurter";
+  src: url(Franxurter.woff2) format("woff2");
+}
+
+main {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 1800px;
+  padding: 0 4rem;
+}
+
+@media (width < 650px) {
+  .container {
+    padding: 0rem 1rem;
+  }
+}
